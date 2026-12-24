@@ -1,0 +1,56 @@
+USE [E_Book]
+GO
+/****** Object:  Table [dbo].[Author]    Script Date: 12/24/2026 3:41:28 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Author](
+	[Aut_ID] [int] NOT NULL,
+	[L_Name] [nvarchar](100) NULL,
+	[F_Name] [nvarchar](100) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Aut_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Book]    Script Date: 12/24/2026 3:41:28 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Book](
+	[ISBN] [int] NOT NULL,
+	[price] [float] NOT NULL,
+	[title] [nvarchar](200) NOT NULL,
+	[type] [nvarchar](50) NULL,
+	[page_conut] [int] NULL,
+	[pub_ID] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ISBN] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[publisher]    Script Date: 12/24/2026 3:41:28 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[publisher](
+	[pub_ID] [int] NOT NULL,
+	[name] [nvarchar](100) NOT NULL,
+	[city] [nvarchar](50) NULL,
+	[phone] [nvarchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[pub_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[Book]  WITH CHECK ADD  CONSTRAINT [FK_Book_Publisher] FOREIGN KEY([pub_ID])
+REFERENCES [dbo].[publisher] ([pub_ID])
+GO
+ALTER TABLE [dbo].[Book] CHECK CONSTRAINT [FK_Book_Publisher]
+GO
