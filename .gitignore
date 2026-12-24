@@ -1,0 +1,9 @@
+/build/
+/dist/
+/nbproject/private/
+/lib/*.jar
+*.class
+*.log
+.env
+.env.*
+!.env.example
